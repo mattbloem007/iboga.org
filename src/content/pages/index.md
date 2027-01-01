@@ -10,7 +10,6 @@ header_slides:
       ctaType: button
       ctaText: Find an Experienced Guide
       ctaLink: /directory
-    header_images: /assets/hero-banner-1.png
     header_image: /assets/hero-banner-1.png
   - title: <strong class="heading-bold">Learn about</strong> using Iboga
     excerpt: Gain insights from experienced modern and traditional practitioners.
@@ -36,7 +35,7 @@ section1:
     life saving.  This small shrub from the African rainforest contains within
     its rootbark true magic - not only for healing, but for the realignment and
     reconnection of our lives."
-  section1_title: <strong class=\"heading-bold\">What</strong> Is Iboga?
+  section1_title: <strong class="heading-bold">What</strong> Is Iboga?
   cta:
     btn: false
     btn_text: ""
@@ -50,7 +49,7 @@ slider1:
 section2:
   image_break: /assets/homepage-spacing-image.png
 section3:
-  about_title: <strong class=\"heading-bold\">About</strong> <br> Iboga.org
+  about_title: <strong class="heading-bold">About</strong> <br> Iboga.org
   about_paragraph: At Iboga.org, we are dedicated to the responsible and
     respectful integration of iboga into the world. Founded by Simon Anderson,
     our mission is to empower individuals with balanced and accessible
@@ -88,7 +87,7 @@ section4:
       responsible integration practices and advocate for the sustainable future
       of iboga.
 section5:
-  title: <strong className="heading-bold">Application</strong> of <br/> Iboga and
+  title: <strong class="heading-bold">Application</strong> of <br/> Iboga and
     Ibogaine
   paragraph: Iboga, a rainforest shrub native to Africa, holds transformative and
     healing potential within its rootbark. Used for centuries by the indigenous
@@ -102,7 +101,7 @@ section5:
     btn_type: button-primary
     btn_link: /directory
 section6:
-  donate_title: <strong className="heading-bold">Donate</strong> to the Legal Challenge Fund
+  donate_title: <strong class="heading-bold">Donate</strong> to the Legal Challenge Fund
   cta:
     btn: true
     btn_text: Contact Us
@@ -113,7 +112,7 @@ section6:
     reform outdated drug laws and make iboga therapy legally available to those
     who need it most.
 slider2:
-  slider2_title: <strong class=\"heading-bold\">Research</strong> and Media
+  slider2_title: <strong class="heading-bold">Research</strong> and Media
   slider2_info: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
     eiusmod tempor incididunt ut labore et dolore.
   home_slider_cards2:
@@ -142,7 +141,7 @@ section7:
       advocate, your voice can inspire and educate others in the Iboga
       community.
 section8:
-  title: <strong className="heading-bold">Connect</strong> with Us or Collaborate
+  title: <strong class="heading-bold">Connect</strong> with Us or Collaborate
   newsletter_title: Sign up to our Newsletter to receive important updates
   reasons_form:
     - reason: I have written an article I would like to subit to the website or journal

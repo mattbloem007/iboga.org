@@ -2,6 +2,25 @@
 
 /* ------ Hero Section ------ */
 
+.hero-holder {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-bg-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
 .hero-slide {
     padding: 230px 0px 120px 0px;
     color: var(--white-text);
@@ -105,8 +124,15 @@
 }
 
 .header-banner {
+    position: relative;
+    overflow: hidden;
     padding: 275px 0px 120px 0px;
     color: var(--light-yellow);
+}
+
+.header-banner > .max-width {
+    position: relative;
+    z-index: 1;
 }
 
 .header-banner h1 {

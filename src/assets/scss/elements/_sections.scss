@@ -1993,7 +1993,14 @@ form .button-secondary.upload-input-label {
 .directory-banner {
   //  background: url(../assets/images/banners-images/directory-banner.png) no-repeat
   //  center/cover;
+    position: relative;
+    overflow: hidden;
     color: var(--white-text);
+}
+
+.directory-banner > .max-width {
+    position: relative;
+    z-index: 1;
 }
 
 .directory-banner.coming-soon {

@@ -4,10 +4,9 @@ import Slider from "react-slick";
 import ButtonArrow from '../assets/vectors/arrow-icon.svg'
 import SearchIcon from "../assets/vectors/SearchIcon_x2.svg"
 
-import { getImage, GatsbyImage } from "gatsby-plugin-image"
+import { getImage } from "gatsby-plugin-image"
+import HeroImage from "./heroImage"
 
-import { convertToBgImage } from "gbimage-bridge"
-import BackgroundImage from 'gatsby-background-image'
 
 const Header = ({ children, page, data, sizing }) => {
 
@@ -45,37 +44,30 @@ const Header = ({ children, page, data, sizing }) => {
   // `);
 
   const HeaderData = data
-  let image, backgroundImage;
   console.log("page", page)
   if (HeaderData && HeaderData.length) {
     return (
       <Slider className="hero-slider-container" {...settings}>
       {
-        HeaderData && HeaderData.map(headerSlide => {
-          image = getImage(headerSlide.header_image)
-          backgroundImage= convertToBgImage(image)
+        HeaderData && HeaderData.map((headerSlide, index) => {
+          const image = getImage(headerSlide.header_image)
           return (
-            <BackgroundImage
-               Tag="section"
-               {...backgroundImage}
-               preserveStackingContext
-             >
-            <section class="hero-holder hero-section hero-content-slide">
-                <div class="hero-content">
-                  <div class="hero-slide">
-                    <div class="max-width">
-                      <div class="hero-text">
-                        <h1 dangerouslySetInnerHTML={{ __html: headerSlide.title }}></h1>
-                        <p>
-                            {headerSlide.excerpt}
-                        </p>
-                        {headerSlide.cta && <a href={headerSlide.cta.ctaLink} class="hero-button" tabindex="-1">{headerSlide.cta.ctaText} <img className="icon arrow-icon" src={ButtonArrow}></img></a>}
-                      </div>
+            <section class="hero-holder hero-section hero-content-slide" key={index}>
+              <HeroImage image={image} />
+              <div class="hero-content">
+                <div class="hero-slide">
+                  <div class="max-width">
+                    <div class="hero-text">
+                      <h1 dangerouslySetInnerHTML={{ __html: headerSlide.title }}></h1>
+                      <p>
+                          {headerSlide.excerpt}
+                      </p>
+                      {headerSlide.cta && <a href={headerSlide.cta.ctaLink} class="hero-button" tabindex="-1">{headerSlide.cta.ctaText} <img className="icon arrow-icon" src={ButtonArrow}></img></a>}
                     </div>
                   </div>
                 </div>
-              </section>
-            </BackgroundImage>
+              </div>
+            </section>
           )
         })
       }
@@ -83,25 +75,19 @@ const Header = ({ children, page, data, sizing }) => {
     )
   }
   else if (HeaderData && HeaderData.header_image) {
-    image = getImage(HeaderData.header_image)
-    backgroundImage= convertToBgImage(image)
+    const image = getImage(HeaderData.header_image)
     let newExcerpt = HeaderData.excerpt.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
     console.log("EDITIED", newExcerpt)
     return (
       <div className="hero-slider-container">
-        <BackgroundImage
-           Tag="section"
-           {...backgroundImage}
-           preserveStackingContext
-         >
         <section class="header-banner about-banner">
+          <HeroImage image={image} />
           <div class="max-width">
               <h1 dangerouslySetInnerHTML={{ __html: HeaderData.title }}></h1>
               {sizing ? <p style={{maxWidth: "622px"}} dangerouslySetInnerHTML={{ __html: newExcerpt }}></p> : <p dangerouslySetInnerHTML={{ __html: newExcerpt }}></p>}
               {HeaderData.cta && <a href={HeaderData.cta.ctaLink} class="hero-button" tabindex="-1">{HeaderData.cta.ctaText} <img className="icon arrow-icon" src={ButtonArrow}></img></a>}
           </div>
         </section>
-      </BackgroundImage>
     </div>
     )
   }

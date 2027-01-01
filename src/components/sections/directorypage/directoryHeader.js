@@ -3,10 +3,8 @@ import {useStaticQuery, graphql} from 'gatsby';
 import Send from '../../../assets/vectors/send-white.svg'
 import { useForm } from "react-hook-form";
 import emailjs from 'emailjs-com';
-import { getImage, GatsbyImage } from "gatsby-plugin-image"
-
-import { convertToBgImage } from "gbimage-bridge"
-import BackgroundImage from 'gatsby-background-image'
+import { getImage } from "gatsby-plugin-image"
+import HeroImage from "../../heroImage"
 
 const DirectoryHeader = ({ children, page, data }) => {
 
@@ -55,17 +53,10 @@ const DirectoryHeader = ({ children, page, data }) => {
   }
 
   const HeaderData = data
-  const headerImage = HeaderData.header_image
-  let image, backgroundImage;
-  image = getImage(HeaderData.header_image)
-  backgroundImage= convertToBgImage(image)
+  const image = getImage(HeaderData.header_image)
     return (
-            <BackgroundImage
-               Tag="section"
-               {...backgroundImage}
-               preserveStackingContext
-             >
-             <section class="page-banner directory-banner coming-soon" style={{background: "none"}}>
+             <section class="page-banner directory-banner coming-soon">
+                 <HeroImage image={image} />
                  <div class="max-width">
                      <div class="flex">
                          <h1>{HeaderData.title}</h1>
@@ -97,7 +88,6 @@ const DirectoryHeader = ({ children, page, data }) => {
                      </div>
                  </div>
              </section>
-            </BackgroundImage>
     )
 
 }
